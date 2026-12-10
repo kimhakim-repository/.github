@@ -1,0 +1,12 @@
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: 토론 주제
+      description: 어떤 이야기를 나누고 싶은지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 배경과 참고 자료
