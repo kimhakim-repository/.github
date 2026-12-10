@@ -1,0 +1,21 @@
+name: 문제 제보
+description: 사용 중 발견한 문제를 알려 주세요.
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: 실제 동작
+      description: 어떤 문제가 발생했는지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대 동작
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 환경과 재현 방법
+      description: 사용한 버전과 문제가 발생한 조건을 적어 주세요.
