@@ -1,0 +1,23 @@
+name: 진행 문제 등록
+description: 이미 발생해 프로젝트 진행에 영향을 주는 문제를 기록합니다.
+title: "[진행 문제] "
+body:
+  - type: textarea
+    id: incident
+    attributes:
+      label: 발생한 사건
+      description: 무엇이 언제 발생했는지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 현재 영향
+      description: 어떤 작업이 영향을 받았는지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: next_action
+    attributes:
+      label: 필요한 조치 또는 결정
+      description: 진행을 재개하려면 무엇이 필요한지 적어 주세요.
