@@ -1,18 +1,5 @@
-# 공통 기여 지침
+# 기여 안내
 
-## 작업 이슈
+프로젝트의 README에서 실행 방법과 프로젝트별 지침을 먼저 확인해 주세요. 변경의 목적과 범위를 설명하고, 검토자가 변경을 확인할 수 있는 방법을 함께 적어 주세요. 실행한 테스트와 확인이 어려웠던 항목을 PR에 기록해 주세요.
 
-작업을 시작하기 전에 저장소의 GitHub Issues에서 기존 이슈를 찾는다. 해당 이슈가 없으면 새로 등록한다.
-
-이슈에는 다음 내용을 적는다.
-
-- **배경** — 해결하려는 문제와 작업이 필요한 이유
-- **작업 범위** — 이번 이슈에서 바꿀 내용
-- **완료 조건** — 작업이 끝났는지 확인할 수 있는 결과
-
-## Pull request
-
-- PR 본문에 변경 내용과 확인 방법을 적는다.
-- 같은 저장소의 관련 이슈를 `Refs #123` 형식으로 연결한다. 숫자는 실제 이슈 번호로 바꾼다.
-- PR을 병합하면 이슈의 완료 조건까지 충족되는 경우 `Closes #123`을 사용할 수 있다. 배포나 추가 검증이 남아 있다면 확인을 마친 뒤 이슈를 닫는다.
-- 이슈 연결 검사가 있는 저장소에서는 PR의 검사 결과를 확인한다.
+프로젝트에 기여하기 전에 [행동 강령](https://github.com/kimhakim-repository/.github/blob/main/CODE_OF_CONDUCT.md)을 읽어 주세요. 질문은 [지원 안내](https://github.com/kimhakim-repository/.github/blob/main/SUPPORT.md), 취약점은 [보안 정책](https://github.com/kimhakim-repository/.github/blob/main/SECURITY.md)을 참고해 주세요.
