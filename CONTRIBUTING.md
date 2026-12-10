@@ -19,6 +19,12 @@ PR에는 검토자가 변경을 이해하고 확인할 수 있도록 다음 내�
 - 어떻게 검증했고 결과가 어땠는지
 - 확인하지 못한 항목이 있다면 무엇인지
 
+## 병합하기 전에
+
+- PR에 적은 변경 범위와 실제 변경 내용이 일치하는지 확인합니다.
+- 변경한 기능이 기대한 대로 동작하는지 확인합니다. 여러 앱이나 패키지에 영향이 있다면 관련 범위도 확인합니다.
+- 확인하지 못한 항목은 PR에 남깁니다. 변경의 핵심 동작을 아직 확인하지 못했다면, 검증을 마친 뒤 병합합니다.
+
 ## 관련 안내
 
 참여 기준은 [행동 강령](https://github.com/kimhakim-repository/.github/blob/main/CODE_OF_CONDUCT.md), 도움이 필요할 때는 [지원 안내](https://github.com/kimhakim-repository/.github/blob/main/SUPPORT.md), 취약점 신고는 [보안 정책](https://github.com/kimhakim-repository/.github/blob/main/SECURITY.md)을 참고합니다.
