@@ -1,5 +1,6 @@
-name: 문제 제보
-description: 사용 중 발견한 문제를 알려 주세요.
+name: 결함 제보
+description: 기대와 다르게 동작하는 기능이나 산출물을 제보합니다.
+title: "[결함] "
 body:
   - type: textarea
     id: observed
@@ -18,4 +19,6 @@ body:
     id: context
     attributes:
       label: 환경과 재현 방법
-      description: 사용한 버전과 문제가 발생한 조건을 적어 주세요.
+      description: 사용한 버전과 문제가 발생한 조건을 적어 주세요. 재현이 어렵다면 확인한 조건을 적어 주세요.
+    validations:
+      required: true
