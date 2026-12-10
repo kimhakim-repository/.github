@@ -27,4 +27,6 @@ PR에는 검토자가 변경을 이해하고 확인할 수 있도록 다음 내�
 
 ## 관련 안내
 
+결함이나 위험, 프로젝트 진행 문제를 기록할 때는 [이슈 분류 및 결함 처리 지침](https://github.com/kimhakim-repository/.github/blob/main/docs/issue-policy.md)을 참고합니다.
+
 참여 기준은 [행동 강령](https://github.com/kimhakim-repository/.github/blob/main/CODE_OF_CONDUCT.md), 도움이 필요할 때는 [지원 안내](https://github.com/kimhakim-repository/.github/blob/main/SUPPORT.md), 취약점 신고는 [보안 정책](https://github.com/kimhakim-repository/.github/blob/main/SECURITY.md)을 참고합니다.
