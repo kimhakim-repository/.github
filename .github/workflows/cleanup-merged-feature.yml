@@ -1,0 +1,57 @@
+name: Clean up merged feature branches
+
+on:
+  workflow_call:
+    inputs:
+      base-branch:
+        description: Target branch for merged feature pull requests
+        required: true
+        type: string
+
+jobs:
+  cleanup:
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.base.ref == inputs['base-branch'] &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'feature/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Delete the merged branch if it is still safe to delete
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          MERGED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [[ "$BRANCH" == feature/* ]] || exit 0
+          ref="refs/heads/$BRANCH"
+          git check-ref-format "$ref"
+
+          open_prs="$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f head="${GITHUB_REPOSITORY_OWNER}:$BRANCH" \
+            -F per_page=1 --jq 'length')"
+          open_dependent_prs="$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base="$BRANCH" -F per_page=1 --jq 'length')"
+          if [[ "$open_prs" != 0 || "$open_dependent_prs" != 0 ]]; then
+            echo "Skipping: an open PR still uses the branch."
+            exit 0
+          fi
+
+          git init --bare "$RUNNER_TEMP/branch-cleanup.git" --quiet
+          cd "$RUNNER_TEMP/branch-cleanup.git"
+          gh auth setup-git --hostname github.com
+          remote="https://github.com/$GITHUB_REPOSITORY.git"
+          current_ref="$(git ls-remote --refs "$remote" "$ref")"
+          expected_ref="$(printf '%s\t%s' "$MERGED_HEAD_SHA" "$ref")"
+          if [[ "$current_ref" != "$expected_ref" ]]; then
+            echo "Skipping: the branch is absent or its tip changed after merge."
+            exit 0
+          fi
+
+          git push --force-with-lease="$ref:$MERGED_HEAD_SHA" "$remote" ":$ref"
