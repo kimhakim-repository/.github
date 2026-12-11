@@ -22,7 +22,7 @@
 
 ## 병합된 feature 브랜치 자동 정리
 
-자동 정리를 적용할 저장소의 `.github/workflows/`에 아래 호출 워크플로를 추가합니다. 예시는 `develop`이 통합 브랜치인 저장소입니다. `main`에 직접 통합하는 저장소라면 이벤트 필터와 `base-branch`를 모두 `main`으로 지정합니다.
+자동 정리를 적용할 저장소의 `.github/workflows/`에 아래 호출 워크플로를 추가합니다. 조직의 저장소는 [공통 기여 지침](CONTRIBUTING.md#브랜치-전략)에 따라 `develop`을 통합 브랜치로 사용합니다.
 
 ```yaml
 name: Clean up merged feature branches
