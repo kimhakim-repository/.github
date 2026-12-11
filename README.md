@@ -19,3 +19,25 @@
 저장소별 지침이나 양식이 있으면 해당 설정이 우선합니다. 자체 이슈 양식이나 이슈 양식 설정을 둔 저장소는 중앙 이슈 양식을 상속하지 않습니다.
 
 [GitHub 공식 가이드](https://docs.github.com/ko/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)
+
+## 병합된 feature 브랜치 자동 정리
+
+자동 정리를 적용할 저장소의 `.github/workflows/`에 아래 호출 워크플로를 추가합니다. 예시는 `develop`이 통합 브랜치인 저장소입니다. `main`에 직접 통합하는 저장소라면 이벤트 필터와 `base-branch`를 모두 `main`으로 지정합니다.
+
+```yaml
+name: Clean up merged feature branches
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [develop]
+jobs:
+  cleanup:
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: kimhakim-repository/.github/.github/workflows/cleanup-merged-feature.yml@main
+    with:
+      base-branch: develop
+```
+
+공통 워크플로는 같은 저장소의 `feature/*` PR이 지정한 브랜치에 병합된 경우에만 실행합니다. 다른 열린 PR이 해당 브랜치를 사용하거나 병합 당시와 최종 커밋이 다르면 삭제를 건너뜁니다. 장기 운영 브랜치를 소스로 사용하는 PR이 있다면 저장소의 **Automatically delete head branches**를 꺼 둡니다. 호출 저장소에서 GitHub Actions 및 이 재사용 워크플로 사용이 허용돼 있어야 합니다. 공통 저장소가 비공개라면 저장소 관리자가 Actions 접근 범위를 설정해야 합니다.
