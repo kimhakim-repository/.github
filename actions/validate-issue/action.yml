@@ -1,0 +1,31 @@
+name: Organization issue validation
+description: Validate the issue from a GitHub Actions event using the organization checker.
+inputs:
+  mode:
+    description: standard, idea, or task
+    default: standard
+  required-sections:
+    description: Required Markdown headings, one per line
+    default: ''
+  plan-urls:
+    description: Accepted plan links, one per line for task mode
+    default: ''
+  spec-urls:
+    description: Accepted specification links, one per line for task mode
+    default: ''
+  requirement-ids:
+    description: Allowed requirement IDs, separated by spaces for task mode
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Validate issue
+      shell: bash
+      env:
+        VALIDATOR_DIR: ${{ github.action_path }}
+        ISSUE_CHECK_MODE: ${{ inputs.mode }}
+        ISSUE_CHECK_SECTIONS: ${{ inputs.required-sections }}
+        ISSUE_CHECK_PLAN_URLS: ${{ inputs.plan-urls }}
+        ISSUE_CHECK_SPEC_URLS: ${{ inputs.spec-urls }}
+        ISSUE_CHECK_REQUIREMENTS: ${{ inputs.requirement-ids }}
+      run: python3 "$VALIDATOR_DIR/validate_event.py"
