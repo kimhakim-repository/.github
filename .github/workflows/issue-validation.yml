@@ -1,0 +1,13 @@
+name: Issue validation
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions: {}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: kimhakim-repository/.github/actions/validate-issue@abf0177ec5b303ff5888f83d53bb4305a646f608
