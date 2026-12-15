@@ -5,9 +5,21 @@ import re
 import sys
 from pathlib import Path
 
+# GitHub issue forms write this for a field left blank.
+NO_RESPONSE = "_No response_"
+
 
 def visible(text):
     return re.sub(r"<!--.*?(?:-->|$)", "", text, flags=re.S).strip()
+
+
+def has_url(text, url):
+    """Find the same document URL, allowing a fragment, punctuation or Korean particle."""
+    url = url.split("#", 1)[0]
+    end = r"(?![A-Za-z0-9_/%~=&+@-]|[.?:][A-Za-z0-9])"
+    if not url[-1:].isascii():
+        end += r"(?!\w)"
+    return re.search(r"(?<![A-Za-z0-9/])" + re.escape(url) + end, text) is not None
 
 
 def sections(text):
@@ -62,10 +74,8 @@ def validate(issue, args):
     if args.kind == "idea" and names.intersection({"adopted", "on-hold", "rejected", "graduated"}):
         errors.append("새 아이디어에는 idea 외의 상태 라벨을 지정할 수 없습니다.")
     if args.kind == "task":
-        urls = re.findall(r'https?://[^\s<>\[\]()"]+', text)
-        documents = {url.rstrip(".,").split("#", 1)[0] for url in urls}
         for title, url in [("기획서", args.plan_url), ("명세", args.spec_url)]:
-            if url and url.split("#", 1)[0] not in documents:
+            if url and not has_url(text, url):
                 errors.append(f"선택한 {title} URL이 본문에 없습니다.")
         for requirement in args.requirement:
             token = r"(?<![A-Za-z0-9_-])" + re.escape(requirement) + r"(?![A-Za-z0-9_-])"
@@ -74,7 +84,7 @@ def validate(issue, args):
     content = sections(text)
     for name in args.section:
         answer = "\n".join(content.get(name, [])).strip()
-        if not answer or answer in args.placeholder:
+        if not answer or answer in [NO_RESPONSE, *args.placeholder]:
             errors.append(f"필수 섹션에 답변이 없습니다: {name}")
     if args.draft:
         draft = json.loads(args.draft.read_text())
@@ -98,6 +108,8 @@ def main():
     args = parser.parse_args()
     if args.kind == "task" and not args.plan_url:
         parser.error("작업 이슈에는 --plan-url이 필요합니다.")
+    if args.spec_url and not args.requirement:
+        print("주의: --requirement가 없어 요구사항 ID 연결을 검사하지 않았습니다.", file=sys.stderr)
     try:
         errors = validate(json.load(sys.stdin), args)
     except (KeyError, ValueError, TypeError, OSError, AttributeError) as exc:

@@ -10,4 +10,4 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: kimhakim-repository/.github/actions/validate-issue@abf0177ec5b303ff5888f83d53bb4305a646f608
+      - uses: kimhakim-repository/.github/actions/validate-issue@7063881ddf4f9bf28307b5c43236b583ab79eddf

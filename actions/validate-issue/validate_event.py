@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from validate_issue import visible
+from validate_issue import has_url, visible
 
 IDEA_STATES = {"idea", "adopted", "on-hold", "rejected", "graduated"}
 
@@ -17,16 +17,12 @@ def fail(message):
 
 
 def link_args(body):
-    links = {
-        url.rstrip(".,").split("#", 1)[0]
-        for url in re.findall(r'https?://[^\s<>\[\]()"]+', body)
-    }
     args = []
     for kind in ("plan", "spec"):
         allowed = os.environ[f"ISSUE_CHECK_{kind.upper()}_URLS"].split()
         if not allowed:
             raise ValueError(f"{kind}-urls are required in task mode")
-        selected = next((url for url in allowed if url in links), allowed[0])
+        selected = next((url for url in allowed if has_url(body, url)), allowed[0])
         args.extend((f"--{kind}-url", selected))
     return args
 
@@ -56,7 +52,6 @@ def validate(issue):
         if len(states) != 1:
             return fail("아이디어 상태 라벨은 하나만 지정해야 합니다.")
         labels = (labels - states) | {"idea"}
-        command.extend(("--placeholder", "_No response_"))
         for section in os.environ.get("ISSUE_CHECK_SECTIONS", "").splitlines():
             if section.strip():
                 command.extend(("--section", section.strip()))
