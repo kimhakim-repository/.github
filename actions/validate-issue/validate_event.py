@@ -56,6 +56,7 @@ def validate(issue):
         if len(states) != 1:
             return fail("아이디어 상태 라벨은 하나만 지정해야 합니다.")
         labels = (labels - states) | {"idea"}
+        command.extend(("--placeholder", "_No response_"))
         for section in os.environ.get("ISSUE_CHECK_SECTIONS", "").splitlines():
             if section.strip():
                 command.extend(("--section", section.strip()))
