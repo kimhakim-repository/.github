@@ -24,6 +24,12 @@
 
 모든 프로젝트에서 이슈 생성·수정 이벤트에 조직 공용 검사를 연결합니다. 새 프로젝트는 템플릿의 설정을 사용합니다. [이슈 자동 검사 안내](https://github.com/kimhakim-repository/.github/blob/main/docs/issue-validation.md)를 따릅니다.
 
+## 프로젝트 문서
+
+- 개발 저장소는 `docs/README.md`의 문서 적용표에 사용하는 문서와 생략 사유를 적습니다. 기존 저장소는 다음 기능 변경이나 문서 정리 때 만듭니다.
+- 코드와 관련 문서는 같은 PR에서 고칩니다. 고칠 문서가 없으면 PR에 `문서 변경 없음: 이유`를 적습니다.
+- [문서 자동 검사 안내](https://github.com/kimhakim-repository/.github/blob/main/docs/document-validation.md)를 따릅니다.
+
 ## 버전별 변경 기록
 
 - 모든 프로젝트는 저장소 루트의 `CHANGELOG.md`에 변경 기록을 관리하고 `README.md`에서 연결합니다. 새 프로젝트는 처음부터 만들고, 기존 프로젝트에 파일이 없다면 다음 기록 대상 변경과 함께 [공통 양식](https://github.com/kimhakim-repository/.github/blob/main/docs/changelog-template.md)을 적용합니다.
@@ -37,6 +43,7 @@ PR에는 검토자가 변경을 이해하고 확인할 수 있도록 다음 내�
 - 무엇을 바꿨고 왜 바꿨는지
 - 어떤 기능이나 프로젝트에 영향이 있는지
 - 어떻게 검증했고 결과가 어땠는지
+- 어떤 문서를 고쳤는지, 코드 리뷰와 보안 점검에서 무엇을 지적하고 조치했는지
 - 확인하지 못한 항목이 있다면 무엇인지
 
 ## 병합하기 전에
