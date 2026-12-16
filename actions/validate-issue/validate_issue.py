@@ -98,7 +98,7 @@ def validate(issue, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["idea", "task"])
+    parser.add_argument("kind", choices=["idea", "task", "report"])
     parser.add_argument("--plan-url")
     parser.add_argument("--spec-url")
     parser.add_argument("--requirement", action="append", default=[])
@@ -108,6 +108,8 @@ def main():
     args = parser.parse_args()
     if args.kind == "task" and not args.plan_url:
         parser.error("작업 이슈에는 --plan-url이 필요합니다.")
+    if args.kind == "report" and not args.section:
+        parser.error("결함·위험·진행 문제에는 양식의 필수 제목을 --section으로 전달해야 합니다.")
     if args.spec_url and not args.requirement:
         print("주의: --requirement가 없어 요구사항 ID 연결을 검사하지 않았습니다.", file=sys.stderr)
     try:

@@ -9,7 +9,7 @@
 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | 접근성 안내와 제보 |
 | [SECURITY.md](SECURITY.md) | 비공개 취약점 신고 안내 |
 | [SUPPORT.md](SUPPORT.md) | 도움과 질문 경로 |
-| [이슈 분류 및 결함 처리 지침](docs/issue-policy.md) | 결함·위험·진행 문제의 선택 기준과 결함 종료 절차 |
+| [이슈 분류와 처리 지침](docs/issue-policy.md) | 결함·위험·진행 문제의 선택 기준, 결함 등급, 처리와 종료 절차 |
 | [공용 문서 검사](docs/document-validation.md) | PR에서 프로젝트 문서의 누락을 확인하는 검사 |
 | [이슈 작성 양식](.github/ISSUE_TEMPLATE/) | 결함·위험·진행 문제 등록 양식과 선택 화면 설정 |
 | [PR 작성 양식](.github/pull_request_template.md) | 변경 설명, 검증 방법, 문서와 점검 기록 |

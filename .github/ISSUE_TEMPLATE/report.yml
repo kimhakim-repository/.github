@@ -1,6 +1,7 @@
 name: 결함 제보
 description: 기대와 다르게 동작하는 기능이나 산출물을 제보합니다.
 title: "[결함] "
+labels: ["결함"]
 body:
   - type: textarea
     id: observed
@@ -20,5 +21,16 @@ body:
     attributes:
       label: 환경과 재현 방법
       description: 사용한 버전과 문제가 발생한 조건을 적어 주세요. 재현이 어렵다면 확인한 조건을 적어 주세요.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 예상 등급
+      description: 애매하면 높은 쪽을 고르세요. 담당자가 확인한 뒤 바꿀 수 있습니다.
+      options:
+        - 단순결함 - 기능을 쓰는 데 지장 없음
+        - 중결함 - 다른 방법으로 쓸 수 있거나 일부 조건에서만 발생
+        - 치명결함 - 핵심 기능을 쓸 수 없거나 데이터 손실
     validations:
       required: true

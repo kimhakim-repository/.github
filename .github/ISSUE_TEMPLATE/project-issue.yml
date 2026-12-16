@@ -1,6 +1,7 @@
 name: 진행 문제 등록
 description: 이미 발생해 프로젝트 진행에 영향을 주는 문제를 기록합니다.
 title: "[진행 문제] "
+labels: ["진행 문제"]
 body:
   - type: textarea
     id: incident
@@ -21,3 +22,5 @@ body:
     attributes:
       label: 필요한 조치 또는 결정
       description: 진행을 재개하려면 무엇이 필요한지 적어 주세요.
+    validations:
+      required: true
