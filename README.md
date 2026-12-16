@@ -10,8 +10,9 @@
 | [SECURITY.md](SECURITY.md) | 비공개 취약점 신고 안내 |
 | [SUPPORT.md](SUPPORT.md) | 도움과 질문 경로 |
 | [이슈 분류 및 결함 처리 지침](docs/issue-policy.md) | 결함·위험·진행 문제의 선택 기준과 결함 종료 절차 |
+| [공용 문서 검사](docs/document-validation.md) | PR에서 프로젝트 문서의 누락을 확인하는 검사 |
 | [이슈 작성 양식](.github/ISSUE_TEMPLATE/) | 결함·위험·진행 문제 등록 양식과 선택 화면 설정 |
-| [PR 작성 양식](.github/pull_request_template.md) | 변경 설명과 검증 방법 |
+| [PR 작성 양식](.github/pull_request_template.md) | 변경 설명, 검증 방법, 문서와 점검 기록 |
 | [일반 토론 양식](.github/DISCUSSION_TEMPLATE/general.yml) | General 범주가 있는 저장소의 토론 양식 |
 | [비공개 취약점 신고 양식](.github/VULNERABILITY_REPORT.yml) | 비공개 신고 기능을 사용하는 저장소의 입력 양식 |
 | [FUNDING.yml](.github/FUNDING.yml) | 후원 설정용 파일. 등록된 후원 채널 없음 |

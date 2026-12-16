@@ -1,0 +1,10 @@
+name: Organization document check
+description: Check project documents for a pull request using the organization checker.
+runs:
+  using: composite
+  steps:
+    - name: Check documents
+      shell: bash
+      env:
+        CHECKER_DIR: ${{ github.action_path }}
+      run: python3 "$CHECKER_DIR/check_event.py"
