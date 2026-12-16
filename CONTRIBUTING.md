@@ -19,6 +19,7 @@
 ### 운영 반영
 
 - 실제 사용 경로에서 확인을 마친 변경을 `main`에 반영합니다. `develop`에 확인이 끝나지 않은 변경이 섞여 있으면 확인을 마칠 때까지 기다립니다.
+- 반영하기 전에 [열린 결함과 위험](https://github.com/kimhakim-repository/.github/blob/main/docs/issue-policy.md#운영-반영-전-확인)을 확인합니다.
 - 지침이나 양식처럼 따로 실측할 것이 없는 변경은 `develop`에 병합한 뒤 바로 반영할 수 있습니다.
 - `develop`에 병합할 때 `main`에 반영할 수 있는지 함께 확인합니다. 미루면 남은 조건을 PR이나 이슈에 적습니다.
 - 계속 사용하는 프로그램은 `main`의 코드로 실행합니다. `develop`의 코드는 개발과 확인에만 사용합니다.
@@ -73,6 +74,6 @@ PR에는 검토자가 변경을 이해하고 확인할 수 있도록 다음 내�
 
 ## 관련 안내
 
-결함이나 위험, 프로젝트 진행 문제를 기록할 때는 [이슈 분류 및 결함 처리 지침](https://github.com/kimhakim-repository/.github/blob/main/docs/issue-policy.md)을 참고합니다.
+결함이나 위험, 프로젝트 진행 문제를 기록할 때는 [이슈 분류와 처리 지침](https://github.com/kimhakim-repository/.github/blob/main/docs/issue-policy.md)을 참고합니다.
 
 참여 기준은 [행동 강령](https://github.com/kimhakim-repository/.github/blob/main/CODE_OF_CONDUCT.md), 도움이 필요할 때는 [지원 안내](https://github.com/kimhakim-repository/.github/blob/main/SUPPORT.md), 취약점 신고는 [보안 정책](https://github.com/kimhakim-repository/.github/blob/main/SECURITY.md)을 참고합니다.
