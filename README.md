@@ -5,6 +5,7 @@
 | 파일 | 용도 |
 | --- | --- |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 절차 |
+| [CHANGELOG.md](CHANGELOG.md) | 이 저장소의 지침·양식·공용 검사 변경 기록 |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 커뮤니티 행동 기준 |
 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | 접근성 안내와 제보 |
 | [SECURITY.md](SECURITY.md) | 비공개 취약점 신고 안내 |
