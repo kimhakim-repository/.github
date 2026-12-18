@@ -41,6 +41,6 @@ jobs:
       base-branch: develop main
 ```
 
-`base-branch`에는 정리할 PR의 대상 브랜치를 공백으로 구분해 적고, `branches`에도 같은 브랜치를 적습니다. `main`을 함께 적으면 [운영 중 긴급 수정](CONTRIBUTING.md#운영-중-긴급-수정)처럼 `main`으로 병합한 `feature/*` 브랜치도 정리합니다. `develop` → `main` 반영 PR은 소스가 `feature/*`가 아니므로 건너뜁니다. 이 저장소도 같은 설정([cleanup-branches.yml](.github/workflows/cleanup-branches.yml))으로 자기 브랜치를 정리합니다.
+`base-branch`에는 정리할 PR의 대상 브랜치를 공백으로 구분해 적고, `branches`에도 같은 브랜치를 적습니다. `main`을 함께 적으면 [운영 중 긴급 수정](CONTRIBUTING.md#운영-중-긴급-수정)처럼 `main`으로 병합한 `feature/*` 브랜치도 정리합니다. `develop` → `main` 반영 PR은 소스가 `feature/*`가 아니므로 건너뜁니다. 공개 저장소에서는 GitHub가 `pull_request_target`을 기본으로 막으므로 `pull_request_target` 대신 `pull_request`를 씁니다. 공개 저장소인 이 저장소도 그렇게 설정해 자기 브랜치를 정리합니다([cleanup-branches.yml](.github/workflows/cleanup-branches.yml)).
 
 공통 워크플로는 같은 저장소의 `feature/*` PR이 지정한 브랜치에 병합된 경우에만 실행합니다. 다른 열린 PR이 해당 브랜치를 사용하거나 병합 당시와 최종 커밋이 다르면 삭제를 건너뜁니다. 장기 운영 브랜치를 소스로 사용하는 PR이 있다면 저장소의 **Automatically delete head branches**를 꺼 둡니다. 호출 저장소에서 GitHub Actions 및 이 재사용 워크플로 사용이 허용돼 있어야 합니다. 공통 저장소가 비공개라면 저장소 관리자가 Actions 접근 범위를 설정해야 합니다.
