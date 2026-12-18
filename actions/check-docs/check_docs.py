@@ -8,6 +8,7 @@ from urllib.parse import unquote
 
 INDEX = "docs/README.md"
 DOCS = ("기획서", "명세서", "설계서", "결정 기록", "테스트 시나리오", "요구사항 추적표", "운영 문서", "변경 기록")
+TEMPLATE_DIR = "templates"
 TRACE = ("요구사항", "상태", "설계", "이슈·PR", "테스트", "실측")
 NEEDED = {"예정": (), "구현": TRACE[2:5], "완료": TRACE[2:]}
 # Sentences that older copies of project-template ship with.
@@ -86,7 +87,8 @@ def target(root, page, link):
 def check_pages(root, names):
     errors = []
     for name in names:
-        if not name.lower().endswith(".md"):
+        # Blank forms kept for copying elsewhere are unfinished on purpose.
+        if not name.lower().endswith(".md") or TEMPLATE_DIR in Path(name).parts[:-1]:
             continue
         raw = (root / name).read_text(encoding="utf-8")
         text = prose(raw)
