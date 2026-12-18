@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       base-branch:
-        description: Target branch for merged feature pull requests
+        description: Target branches for merged feature pull requests, separated by spaces (e.g. "develop main")
         required: true
         type: string
 
@@ -14,7 +14,7 @@ jobs:
       github.event_name == 'pull_request_target' &&
       github.event.action == 'closed' &&
       github.event.pull_request.merged == true &&
-      github.event.pull_request.base.ref == inputs['base-branch'] &&
+      contains(format(' {0} ', inputs['base-branch']), format(' {0} ', github.event.pull_request.base.ref)) &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'feature/')
     runs-on: ubuntu-latest

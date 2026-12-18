@@ -1,0 +1,13 @@
+name: Clean up merged feature branches
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [develop, main]
+jobs:
+  cleanup:
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: ./.github/workflows/cleanup-merged-feature.yml
+    with:
+      base-branch: develop main
