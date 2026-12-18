@@ -11,7 +11,7 @@ on:
 jobs:
   cleanup:
     if: >-
-      github.event_name == 'pull_request_target' &&
+      (github.event_name == 'pull_request_target' || github.event_name == 'pull_request') &&
       github.event.action == 'closed' &&
       github.event.pull_request.merged == true &&
       contains(format(' {0} ', inputs['base-branch']), format(' {0} ', github.event.pull_request.base.ref)) &&

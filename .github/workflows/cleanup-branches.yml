@@ -1,6 +1,8 @@
 name: Clean up merged feature branches
+# GitHub blocks pull_request_target on public repositories by default.
+# Merged pull requests from this repository still get a write token on pull_request.
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
     branches: [develop, main]
 jobs:
