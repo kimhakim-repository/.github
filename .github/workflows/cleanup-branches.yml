@@ -8,6 +8,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: ./.github/workflows/cleanup-merged-feature.yml
+    uses: kimhakim-repository/.github/.github/workflows/cleanup-merged-feature.yml@main
     with:
       base-branch: develop main
